@@ -1,0 +1,12 @@
+target/
+logs/
+*.log
+*.gz
+*.zip
+.DS_Store
+*.tmp
+*.class
+.idea/
+*.iml
+.vscode/
+*.p12

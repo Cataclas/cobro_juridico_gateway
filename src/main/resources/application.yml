@@ -1,0 +1,58 @@
+# DESPUÉS DE REINSTALAR AMAZON Q - PRUEBA 4 - ¿FUNCIONA AHORA?
+server:
+  port: 8080
+
+spring:
+  application:
+    name: cobro-juridico-gateway
+    # SECOND TEST - VSCode file sync check - timestamp 14:52
+  
+
+  
+  security:
+    jwt:
+      secret: ${JWT_SECRET:mySecretKeyThatIsLongEnoughForJWTHMACAlgorithmAndMeetsThe256BitRequirement}
+      expiration: ${JWT_EXPIRATION:3600000}
+
+# URLs de servicios externos
+services:
+  auth:
+    url: ${AUTH_SERVICE_URL:http://localhost:8082}
+  backend:
+    url: ${BACKEND_SERVICE_URL:http://localhost:8081}
+  parameter:
+    url: ${PARAMETER_SERVICE_URL:http://localhost:8084}
+  security:
+    url: ${SECURITY_API_URL:http://172.31.10.18:9503}
+    username: ${SECURITY_API_USERNAME:api.cobro.juridico}
+    password: ${SECURITY_API_PASSWORD:abog_ext_2024_key}
+    target-role: ${SECURITY_API_TARGET_ROLE:Consultor Cobro Juridico}
+
+# Configuración de cookies
+cookie:
+  secure: ${COOKIE_SECURE:false}
+  same-site: strict
+  max-age: 3600
+
+# Configuración de CORS
+cors:
+  allowed-origins: ${CORS_ORIGINS:http://localhost:4200,https://kzjkkp17-8080.use.devtunnels.ms}
+  allowed-methods: GET,POST,PUT,DELETE,OPTIONS
+  allowed-headers: "*"
+  allow-credentials: true
+
+# Logging
+logging:
+  level:
+    com.bancoldex.cobrojuridico: DEBUG
+    org.springframework.security: DEBUG
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
+
+# Swagger
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+  use-management-port: false
