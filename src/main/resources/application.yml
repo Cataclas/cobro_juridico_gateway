@@ -1,0 +1,107 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /api/cobro-juridico/gateway
+
+spring:
+  application:
+    name: cobro-juridico-gateway
+  
+  servlet:
+    multipart:
+      max-file-size: 50MB
+      max-request-size: 50MB
+  
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration
+      - org.springframework.boot.autoconfigure.orm.jpa.HibernateJpaAutoConfiguration
+  
+  web:
+    resources:
+      add-mappings: false
+  mvc:
+    throw-exception-if-no-handler-found: true
+    static-path-pattern: /static/**
+  
+  security:
+    jwt:
+      secret: ${JWT_SECRET:mySecretKeyThatIsLongEnoughForJWTHMACAlgorithmAndMeetsThe256BitRequirement}
+      expiration: ${JWT_EXPIRATION:3600000}
+
+# URLs de servicios externos
+services:
+  auth:
+    url: ${AUTH_SERVICE_URL:http://localhost:8082/api/cobro-juridico/security}
+  backend:
+    url: ${BACKEND_SERVICE_URL:http://localhost:8081/api/cobro-juridico/backend}
+  parameter:
+    url: ${PARAMETER_SERVICE_URL:http://172.31.10.18:9503}
+  security:
+    url: ${SECURITY_API_URL:http://172.31.10.18:9503}
+    username: ${SECURITY_API_USERNAME:api.cobro.juridico}
+    password: ${SECURITY_API_PASSWORD:abog_ext_2024_key}
+    target-role: ${SECURITY_API_TARGET_ROLE:Consultor Cobro Juridico}
+  email:
+    url: ${EMAIL_SERVICE_URL:http://localhost:8083}
+
+# Configuración de notificaciones de error
+error:
+  notification:
+    email: ${ERROR_NOTIFICATION_EMAIL:caanclasan@gmail.com}
+
+# Configuración AWS S3
+aws:
+  s3:
+    access-key: ${AWS_ACCESS_KEY_ID:your-access-key}
+    secret-key: ${AWS_SECRET_ACCESS_KEY:your-secret-key}
+    region: ${AWS_REGION:us-east-1}
+    bucket: ${AWS_S3_BUCKET:your-bucket-name}
+
+# Configuración de cookies
+cookie:
+  secure: ${COOKIE_SECURE:false}
+  same-site: strict
+  max-age: 3600
+
+# Configuración de CORS
+cors:
+  allowed-origins: ${CORS_ORIGINS:http://localhost:4200}
+  allowed-methods: GET,POST,PUT,DELETE,OPTIONS
+  allowed-headers: "*"
+  allow-credentials: true
+
+# Logging
+logging:
+  level:
+    com.bancoldex.cobrojuridico: INFO
+    org.springframework.security: WARN
+    org.hibernate.SQL: OFF
+    org.hibernate.type.descriptor.sql.BasicBinder: OFF
+    org.springframework.orm.jpa: OFF
+    org.springframework.transaction: OFF
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
+
+# Swagger
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+  server-url: http://localhost:8080/api/cobro-juridico/gateway
+  info:
+    title: Cobro Jurídico - Gateway API
+    description: Gateway agregador para sistema de cobro jurídico
+    version: 1.0.0
+  use-management-port: false
+
+# Actuator
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,beans
+  endpoint:
+    health:
+      show-details: when-authorized
